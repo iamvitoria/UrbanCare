@@ -7,23 +7,21 @@ const Profile = () => {
   const navigate = useNavigate();
   const fileInputRef = useRef(null); 
 
-  // eslint-disable-next-line no-unused-vars
   const [carregando, setCarregando] = useState(true);
   
-  // Inicia por padrão no modo visitante para renderizar a estrutura de fundo imediatamente
   const [perfil, setPerfil] = useState({
     is_anonimo: true,
-    nome: "Visitante",
+    nome: "",
     email: "",
     pontuacao: 0,
     foto_perfil: "/foto.png",
     posicao_ranking: "-",
-    cidade_ranking: "Modo Anônimo", 
+    cidade_ranking: "", 
     denuncias: "-",
     cidades_ativas: "-",
     resolvidos: "-",
     conquistas: [],
-    mensagem: "Carregando dados do perfil..."
+    mensagem: ""
   });
 
   const [modalEditAberto, setModalEditAberto] = useState(false);
@@ -256,12 +254,12 @@ const Profile = () => {
   const styles = {
     container: { display: "flex", flexDirection: "column", height: "100vh", overflowY: "auto", backgroundColor: "#1C3520", boxSizing: "border-box" },
     topSection: { display: "flex", flexDirection: "column", alignItems: "center", padding: "50px 20px 30px 20px", width: "100%", boxSizing: "border-box" },
-    blob: { width: "140px", height: "140px", backgroundColor: "#7FB04B", borderRadius: "40% 60% 70% 30% / 40% 50% 60% 50%", display: "flex", justifyContent: "center", alignItems: "center", marginBottom: "15px", position: "relative", cursor: perfil.is_anonimo ? "default" : "pointer", overflow: "hidden" },
-    profilePic: { width: "100%", height: "100%", objectFit: "cover" },
+    blob: { width: "140px", height: "140px", backgroundColor: "#7FB04B", borderRadius: "40% 60% 70% 30% / 40% 50% 60% 50%", display: "flex", justifyContent: "center", alignItems: "center", marginBottom: "15px", position: "relative", cursor: carregando || perfil.is_anonimo ? "default" : "pointer", overflow: "hidden" },
+    profilePic: { width: "100%", height: "100%", objectFit: "cover", opacity: carregando ? 0.6 : 1, transition: "opacity 0.3s" },
     name: { color: "white", fontSize: "22px", fontWeight: "bold", margin: "0 0 5px 0", textAlign: "center" },
     location: { color: "#7FB04B", fontSize: "18px", margin: "0 0 20px 0", fontWeight: "normal", textAlign: "center" },
     progressBg: { width: "100%", maxWidth: "320px", height: "8px", backgroundColor: "rgba(255,255,255,0.2)", borderRadius: "4px", marginBottom: "25px", overflow: "hidden" },
-    progressFill: { width: perfil.is_anonimo ? "0%" : `${Math.min((perfil.pontuacao / 5050) * 100, 100)}%`, height: "100%", backgroundColor: "#7FB04B", borderRadius: "4px", transition: "width 0.5s ease-in-out" },
+    progressFill: { width: carregando || perfil.is_anonimo ? "0%" : `${Math.min((perfil.pontuacao / 5050) * 100, 100)}%`, height: "100%", backgroundColor: "#7FB04B", borderRadius: "4px", transition: "width 0.5s ease-in-out" },
     statsRow: { display: "flex", gap: "10px", width: "100%", maxWidth: "320px" },
     statCard: { backgroundColor: "#2D4627", borderRadius: "10px", padding: "15px 5px", flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" },
     statValue: { color: "white", fontSize: "20px", fontWeight: "bold", marginBottom: "5px" },
@@ -293,6 +291,7 @@ const Profile = () => {
       <style>{`
         @keyframes modalSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .modal-spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #fff; animation: modalSpin 0.8s linear infinite; }
+        .dark-spinner { width: 40px; height: 40px; border: 4px solid rgba(28,53,32,0.1); border-radius: 50%; border-top-color: #1C3520; animation: modalSpin 0.8s linear infinite; margin: 40px auto; }
       `}</style>
 
       <input 
@@ -303,8 +302,9 @@ const Profile = () => {
         onChange={handleTrocarFoto} 
       />
 
+      {/* TOP SECTION SEMPRE RENDERIZADA */}
       <div style={styles.topSection}>
-        <div style={styles.blob} onClick={() => !perfil.is_anonimo && fileInputRef.current.click()}>
+        <div style={styles.blob} onClick={() => !carregando && !perfil.is_anonimo && fileInputRef.current.click()}>
           <img 
             src={perfil.foto_perfil || "/foto.png"} 
             alt="Perfil" 
@@ -312,57 +312,39 @@ const Profile = () => {
           />
         </div>
 
-        <h2 style={styles.name}>{perfil.nome}</h2>
-        <h3 style={styles.location}>{perfil.cidade_ranking}</h3>
+        <h2 style={styles.name}>{carregando ? "Carregando..." : perfil.nome}</h2>
+        <h3 style={styles.location}>{carregando ? "Aguarde..." : perfil.cidade_ranking}</h3>
 
-        {/* Barra de progresso visível apenas para usuários logados */}
-        {!perfil.is_anonimo && (
-          <div style={styles.progressBg}>
-            <div style={styles.progressFill}></div>
-          </div>
-        )}
+        <div style={styles.progressBg}>
+          <div style={styles.progressFill}></div>
+        </div>
 
-        {/* Estatísticas */}
-        {perfil.is_anonimo ? (
-          <div style={styles.statsRow}>
-            <div style={styles.statCard}>
-              <span style={styles.statValue}>{perfil.denuncias}</span>
-              <span style={styles.statLabel}>Registros no app</span>
-            </div>
-            <div style={styles.statCard}>
-              <span style={styles.statValue}>{perfil.cidades_ativas || 1}</span>
-              <span style={styles.statLabel}>Cidades registradas</span>
-            </div>
-            <div style={styles.statCard}>
-              <span style={styles.statValue}>{perfil.resolvidos}</span>
-              <span style={styles.statLabel}>Registros resolvidos</span>
-            </div>
+        <div style={styles.statsRow}>
+          <div style={styles.statCard}>
+            <span style={styles.statValue}>{carregando ? "-" : perfil.denuncias}</span>
+            <span style={styles.statLabel}>{carregando ? "..." : (perfil.is_anonimo ? "Registros no app" : "Registro(s)")}</span>
           </div>
-        ) : (
-          <div style={styles.statsRow}>
-            <div style={styles.statCard}>
-              <span style={styles.statValue}>{perfil.denuncias}</span>
-              <span style={styles.statLabel}>Registro(s)</span>
-            </div>
-            <div style={styles.statCard}>
-              <span style={styles.statValue}>
-                {perfil.posicao_ranking}{!isNaN(perfil.posicao_ranking) && perfil.posicao_ranking !== "-" ? "º" : ""}
-              </span>
-              <span style={styles.statLabel}>Ranking local</span>
-            </div>
-            <div style={styles.statCard}>
-              <span style={styles.statValue}>{perfil.pontuacao}</span>
-              <span style={styles.statLabel}>Pontos</span>
-            </div>
+          <div style={styles.statCard}>
+            <span style={styles.statValue}>
+              {carregando ? "-" : (perfil.is_anonimo ? (perfil.cidades_ativas || 1) : `${perfil.posicao_ranking}${!isNaN(perfil.posicao_ranking) && perfil.posicao_ranking !== "-" ? "º" : ""}`)}
+            </span>
+            <span style={styles.statLabel}>{carregando ? "..." : (perfil.is_anonimo ? "Cidades registradas" : "Ranking local")}</span>
           </div>
-        )}
+          <div style={styles.statCard}>
+            <span style={styles.statValue}>{carregando ? "-" : (perfil.is_anonimo ? perfil.resolvidos : perfil.pontuacao)}</span>
+            <span style={styles.statLabel}>{carregando ? "..." : (perfil.is_anonimo ? "Registros resolvidos" : "Pontos")}</span>
+          </div>
+        </div>
       </div>
 
+      {/* BOTTOM SECTION CONDICIONAL INTERNAMENTE */}
       <div style={styles.bottomSection}>
-        {perfil.is_anonimo ? (
+        {carregando ? (
+          <div className="dark-spinner"></div>
+        ) : perfil.is_anonimo ? (
           <>
             <div style={styles.anonBannerCard}>
-              <strong>Seja bem-vindo ao EcoMonitor!</strong>
+              <strong>Seja bem-vindo ao UrbanCare!</strong>
               <p style={{ margin: "6px 0 0 0" }}>
                 {perfil.mensagem}
               </p>
@@ -506,13 +488,13 @@ const Profile = () => {
       {modalSaibaMaisAberto && (
         <div style={styles.overlay} onClick={() => setModalSaibaMaisAberto(false)}>
           <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <h3 style={styles.modalTitle}>Sobre o EcoMonitor</h3>
+            <h3 style={styles.modalTitle}>Sobre o UrbanCare</h3>
             
             <div style={styles.infoBox}>
               <div style={styles.infoItem}>
                 <strong>Plataforma Colaborativa:</strong>
                 <p style={{ margin: "4px 0 0 0" }}>
-                  O EcoMonitor foi desenvolvido para conectar cidadãos e fiscalizadores no mapeamento de questões ambientais urbanas.
+                  O UrbanCare foi desenvolvido para conectar cidadãos e fiscalizadores no mapeamento de questões ambientais urbanas.
                 </p>
               </div>
 

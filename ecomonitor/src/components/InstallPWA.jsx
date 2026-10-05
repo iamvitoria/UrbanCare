@@ -103,11 +103,11 @@ export default function InstallPWA() {
 
       <div style={{ flex: 1 }}>
         <h3 style={styles.title}>
-          Instale o EcoMonitor
+          Instale o UrbanCare
         </h3>
 
         <p style={styles.text}>
-          Adicione o EcoMonitor à sua tela inicial.
+          Adicione o UrbanCare à sua tela inicial.
         </p>
       </div>
 

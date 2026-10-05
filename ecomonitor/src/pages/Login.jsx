@@ -1,6 +1,6 @@
 import React, { useState } from "react"; 
 import { useNavigate } from "react-router-dom";
-import logo from "../assets/logo-ecomonitor.png"; 
+import logo from "../assets/logo-urbancare.png"; 
 import API_URL from "../config";
 
 const Login = () => {
@@ -38,10 +38,11 @@ const Login = () => {
       if (resposta.ok) {
         const dados = await resposta.json();
         
-        sessionStorage.setItem('token', dados.access_token);
+        sessionStorage.removeItem("modoVisitante");
+        sessionStorage.setItem("token", dados.access_token);
         
-        const perfilDoUsuario = dados.perfil || 'user'; 
-        sessionStorage.setItem('perfilUsuario', perfilDoUsuario);
+        const perfilDoUsuario = dados.perfil || "user";
+        sessionStorage.setItem("perfilUsuario", perfilDoUsuario);
 
         if (dados.nome) {
             sessionStorage.setItem('nomeUsuario', dados.nome);
@@ -174,7 +175,7 @@ const Login = () => {
     <div style={containerStyle}>
       <div style={{ width: "100%" }}></div>
       <div style={formWrapperStyle}>
-        <img src={logo} alt="EcoMonitor Logo" style={logoStyle} />
+        <img src={logo} alt=" Logo" style={logoStyle} />
 
         <h1 style={titleStyle}>Bem-Vindo!</h1>
 

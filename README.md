@@ -9,7 +9,7 @@
 
 ## 🚀 Sobre o Projeto
 
-O **EcoMonitor** é uma aplicação web progressiva (PWA) desenvolvida como parte do Trabalho de Conclusão de Curso (TCC) em Sistemas de Informação. 
+O **UrbanCare** é uma aplicação web progressiva (PWA) desenvolvida como parte do Trabalho de Conclusão de Curso (TCC) em Sistemas de Informação. 
 
 O objetivo do projeto é utilizar a **gamificação** para engajar usuários na preservação ambiental, permitindo o registro de ocorrências, acompanhamento de impacto positivo e desbloqueio de conquistas baseadas em ações sustentáveis.
 
@@ -21,7 +21,7 @@ Embora seja uma aplicação Web (acessível via navegador), o layout foi desenvo
 
 Você pode acessar a versão online do projeto hospedada na Vercel clicando abaixo:
 
-👉 **[Acessar EcoMonitor Online](https://tcc-three-mu.vercel.app/)**
+👉 **[Acessar o UrbanCare Online](https://tcc-three-mu.vercel.app/)**
 
 ---
 
