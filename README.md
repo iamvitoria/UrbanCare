@@ -1,4 +1,4 @@
-# 🌱 EcoMonitor
+# 🌱 UrbanCare
 
 > **Uso de Estratégias Gamificadas para a Conscientização Ambiental**
 
@@ -44,41 +44,7 @@ Você pode acessar a versão online do projeto hospedada na Vercel clicando abai
 * **[Lucide React](https://lucide.dev/):** Biblioteca de ícones moderna e leve.
 * **CSS3:** Estilização customizada (sem frameworks pesados) para garantir identidade visual única.
 
----
 
-## ⚙️ Como rodar o projeto localmente
-
-Se você deseja rodar este projeto na sua máquina, siga os passos abaixo:
-
-### Pré-requisitos
-* Node.js instalado (Versão 18 ou superior recomendada).
-
-### Passo a passo
-
-1.  **Clone o repositório:**
-    ```bash
-    git clone [https://github.com/SEU-USUARIO/ecomonitor.git](https://github.com/SEU-USUARIO/ecomonitor.git)
-    ```
-
-2.  **Entre na pasta do projeto:**
-    ```bash
-    cd ecomonitor
-    ```
-
-3.  **Instale as dependências:**
-    ```bash
-    npm install
-    ```
-
-4.  **Execute o projeto:**
-    ```bash
-    npm run dev
-    ```
-
-5.  **Acesse no navegador:**
-    O terminal mostrará o link local, geralmente: `http://localhost:5173`
-
----
 
 ## 📝 Autor
 
