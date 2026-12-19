@@ -48,4 +48,4 @@ Você pode acessar a versão online do projeto hospedada na Vercel clicando abai
 
 ## 📝 Autor
 
-Desenvolvido por **Vitória Luiza Camara** 🎓 Graduanda em Sistemas de Informação - UFSM
+Desenvolvido por **Vitória Luiza Camara** 🎓 Bacharel em Sistemas de Informação - UFSM
