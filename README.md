@@ -1,6 +1,6 @@
 # 🌱 UrbanCare
 
-> **Uso de Estratégias Gamificadas para a Conscientização Ambiental**
+**Uso de Estratégias Gamificadas para a Conscientização Ambiental**
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
@@ -9,43 +9,92 @@
 
 ## 🚀 Sobre o Projeto
 
-O **UrbanCare** é uma aplicação web progressiva (PWA) desenvolvida como parte do Trabalho de Conclusão de Curso (TCC) em Sistemas de Informação. 
+O **UrbanCare** é uma aplicação web progressiva (PWA) desenvolvida como parte do Trabalho de Conclusão de Curso em Sistemas de Informação na UFSM.
 
-O objetivo do projeto é utilizar a **gamificação** para engajar usuários na preservação ambiental, permitindo o registro de ocorrências, acompanhamento de impacto positivo e desbloqueio de conquistas baseadas em ações sustentáveis.
+O projeto utiliza estratégias de gamificação para incentivar a participação da população no registro de problemas ambientais urbanos.
 
-Embora seja uma aplicação Web (acessível via navegador), o layout foi desenvolvido com a metodologia **Mobile-First**, simulando a experiência de um aplicativo nativo.
+A aplicação possui uma interface responsiva com abordagem Mobile First, proporcionando uma experiência semelhante à de um aplicativo móvel.
 
----
+## 📸 Captura de Tela
 
-## 🔗 Link do Projeto (Deploy)
+<p align="center">
+  <img src="./urbancare-painel.webp.jpeg" alt="Painel ambiental do UrbanCare" width="320">
+</p>
 
-Você pode acessar a versão online do projeto hospedada na Vercel clicando abaixo:
+<p align="center">
+  <em>Painel ambiental com acompanhamento das ocorrências.</em>
+</p>
 
-👉 **[Acessar o UrbanCare Online](https://tcc-three-mu.vercel.app/)**
+## 🔗 Acesse o Projeto
 
----
+👉 [Acessar o UrbanCare Online](https://tcc-three-mu.vercel.app/)
 
 ## ✨ Funcionalidades
 
-* **📱 Interface Mobile-First:** Design responsivo focado na experiência em dispositivos móveis.
-* **🎮 Gamificação:** Sistema de níveis (XP), barra de progresso e medalhas (conquistas) desbloqueáveis.
-* **❤️ Contribuições:** Histórico visual do impacto positivo e doações realizadas pelo usuário.
-* **⭐ Avaliação:** Sistema interativo de feedback com classificação por estrelas.
-* **🔐 Autenticação:** Interfaces simuladas de Login e Cadastro.
-* **🧭 Navegação Intuitiva:** Barra de navegação inferior (Bottom Navbar) para acesso rápido às seções.
-
----
+- **Interface Mobile First** — Design responsivo para dispositivos móveis.
+- **Gamificação** — Sistema de níveis, pontos e medalhas.
+- **Painel ambiental** — Visualização de ocorrências e seus status.
+- **Contribuições** — Histórico de impacto positivo e doações.
+- **Avaliação** — Feedback com classificação por estrelas.
+- **Autenticação** — Interfaces simuladas de login e cadastro.
+- **Navegação** — Barra inferior para acesso às seções.
 
 ## 🛠️ Tecnologias Utilizadas
 
-* **[React.js](https://reactjs.org/):** Biblioteca principal para construção da interface.
-* **[Vite](https://vitejs.dev/):** Ferramenta de build rápida e otimizada.
-* **[React Router Dom](https://reactrouter.com/):** Gerenciamento de rotas e navegação SPA (Single Page Application).
-* **[Lucide React](https://lucide.dev/):** Biblioteca de ícones moderna e leve.
-* **CSS3:** Estilização customizada (sem frameworks pesados) para garantir identidade visual única.
+- **React** — Construção da interface.
+- **Vite** — Ambiente de desenvolvimento e build.
+- **React Router DOM** — Gerenciamento de rotas.
+- **Lucide React** — Biblioteca de ícones.
+- **CSS3** — Estilização responsiva.
+- **Vercel** — Hospedagem da aplicação.
 
+## 💻 Como Executar Localmente
 
+### Pré-requisitos
 
-## 📝 Autor
+- Node.js
+- npm
+- Git
 
-Desenvolvido por **Vitória Luiza Camara** 🎓 Bacharel em Sistemas de Informação - UFSM
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/iamvitoria/UrbanCare.git
+```
+
+### 2. Acessar a pasta
+
+```bash
+cd UrbanCare
+```
+
+### 3. Instalar as dependências
+
+```bash
+npm install
+```
+
+### 4. Iniciar o servidor de desenvolvimento
+
+```bash
+npm run dev
+```
+
+Abra no navegador o endereço informado pelo Vite no terminal.
+
+## 📜 Registro de Software
+
+O UrbanCare possui registro de programa de computador no INPI.
+
+**Titular:** Universidade Federal de Santa Maria (UFSM).
+
+**Coautora:** Vitória Luiza Camara.
+
+## 👩‍💻 Desenvolvedora
+
+**Vitória Luiza Camara**  
+Bacharel em Sistemas de Informação pela UFSM.
+
+- [LinkedIn](https://www.linkedin.com/in/vitoriacamara)
+- [GitHub](https://github.com/iamvitoria)
+- [Portfólio](https://iamvitoria.github.io/Portfolio/)
